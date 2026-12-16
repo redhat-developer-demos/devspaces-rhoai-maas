@@ -1,3 +1,4 @@
+# Replaces the MaaS-only ConfigMap. Copy your model settings before applying.
 apiVersion: v1
 kind: ConfigMap
 metadata:

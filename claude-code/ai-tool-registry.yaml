@@ -1,0 +1,36 @@
+# Shared registry. Merge existing providers and tools before applying.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-tool-registry
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: ai-tool-registry
+data:
+  registry.json: |
+    {
+      "providers": [
+        {
+          "id": "anthropic/claude-code",
+          "name": "Claude Code",
+          "publisher": "anthropic.com",
+          "description": "Terminal AI coding agent connected to OpenShift AI MaaS.",
+          "docsUrl": "https://code.claude.com/docs",
+          "tags": ["Tech-Preview"]
+        }
+      ],
+      "tools": [
+        {
+          "providerId": "anthropic/claude-code",
+          "tag": "2.1.339",
+          "name": "Claude Code",
+          "url": "https://code.claude.com/docs",
+          "binary": "claude",
+          "pattern": "init",
+          "injectorImage": "quay.io/che-incubator/tools-injector/claude-code:next@sha256:2b882e556c320f43291b4abae43bb8abbb2fd6b535ed002ea8f6f0981403689d",
+          "envVarName": "ANTHROPIC_AUTH_TOKEN"
+        }
+      ],
+      "defaultAiProviders": ["anthropic/claude-code"]
+    }

@@ -1,0 +1,25 @@
+# Adds an exclusive MCP server list alongside the model configuration.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: approved-claude-code-mcp
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: workspaces-config
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: file
+    controller.devfile.io/mount-path: /etc/claude-code
+    controller.devfile.io/mount-on-start: "true"
+data:
+  managed-mcp.json: |
+    {
+      "mcpServers": {
+        "rhoai-mcp": {
+          "type": "http",
+          "url": "https://mcp-gateway.apps.example.com/mcp"
+        }
+      }
+    }
