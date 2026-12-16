@@ -1,3 +1,4 @@
+# Shared registry. Merge existing providers and tools before applying.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -16,9 +17,7 @@ data:
           "publisher": "opencode.ai",
           "description": "Open-source terminal AI coding agent connected to OpenShift AI MaaS.",
           "docsUrl": "https://opencode.ai",
-          "tags": [
-            "Tech-Preview"
-          ]
+          "tags": ["Tech-Preview"]
         }
       ],
       "tools": [
@@ -33,7 +32,5 @@ data:
           "envVarName": "MAAS_API_KEY"
         }
       ],
-      "defaultAiProviders": [
-        "opencodeai/opencode"
-      ]
+      "defaultAiProviders": ["opencodeai/opencode"]
     }

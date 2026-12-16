@@ -1,0 +1,31 @@
+# Replaces the MaaS-only ConfigMap. Copy your model settings before applying.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: approved-codex-configuration
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: workspaces-config
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: file
+    controller.devfile.io/mount-path: /etc/codex
+    controller.devfile.io/mount-on-start: "true"
+data:
+  config.toml: |
+    model = "approved-model-id"
+    model_provider = "maas"
+    model_context_window = 32768
+    mcp_oauth_callback_port = 19876
+
+    [model_providers.maas]
+    name = "OpenShift AI MaaS"
+    base_url = "https://maas.apps.example.com/v1"
+    env_key = "MAAS_API_KEY"
+    wire_api = "responses"
+    supports_websockets = false
+
+    [mcp_servers.rhoai-mcp]
+    url = "https://mcp-gateway.apps.example.com/mcp"

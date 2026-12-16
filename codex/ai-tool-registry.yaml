@@ -1,0 +1,36 @@
+# Shared registry. Merge existing providers and tools before applying.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-tool-registry
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: ai-tool-registry
+data:
+  registry.json: |
+    {
+      "providers": [
+        {
+          "id": "openai/codex",
+          "name": "Codex",
+          "publisher": "openai.com",
+          "description": "Terminal AI coding agent connected to OpenShift AI MaaS.",
+          "docsUrl": "https://github.com/openai/codex",
+          "tags": ["Tech-Preview"]
+        }
+      ],
+      "tools": [
+        {
+          "providerId": "openai/codex",
+          "tag": "0.174.0",
+          "name": "Codex",
+          "url": "https://github.com/openai/codex",
+          "binary": "codex",
+          "pattern": "init",
+          "injectorImage": "quay.io/che-incubator/tools-injector/codex:next@sha256:f76d6b9c37556cb147086fbc72c84bc8b29cc2493f6b67588a0ff3876b3b382f",
+          "envVarName": "MAAS_API_KEY"
+        }
+      ],
+      "defaultAiProviders": ["openai/codex"]
+    }
