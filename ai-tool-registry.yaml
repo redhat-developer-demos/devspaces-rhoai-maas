@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-tool-registry
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: ai-tool-registry
+data:
+  registry.json: |
+    {
+      "providers": [
+        {
+          "id": "opencodeai/opencode",
+          "name": "OpenCode",
+          "publisher": "opencode.ai",
+          "description": "Open-source terminal AI coding agent connected to OpenShift AI MaaS.",
+          "docsUrl": "https://opencode.ai",
+          "tags": [
+            "Tech-Preview"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "providerId": "opencodeai/opencode",
+          "tag": "2.5.1",
+          "name": "OpenCode",
+          "url": "https://opencode.ai",
+          "binary": "opencode",
+          "pattern": "init",
+          "injectorImage": "quay.io/che-incubator/tools-injector/opencode:next@sha256:e4858f1e1abdf078fa3361d8b1a2f35b3fa815c0f6221ebcb7e39d5e79416e2a",
+          "envVarName": "MAAS_API_KEY"
+        }
+      ],
+      "defaultAiProviders": [
+        "opencodeai/opencode"
+      ]
+    }

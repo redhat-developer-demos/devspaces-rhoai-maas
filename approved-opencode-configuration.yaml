@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: approved-opencode-configuration
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: workspaces-config
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: env
+    controller.devfile.io/mount-on-start: "true"
+data:
+  OPENCODE_CONFIG_CONTENT: |
+    {
+      "$schema": "https://opencode.ai/config.json",
+      "model": "maas/approved-model-id",
+      "providers": {
+        "maas": {
+          "package": "@opencode/ai/providers/openai-compatible",
+          "env": ["MAAS_API_KEY"],
+          "settings": {
+            "baseURL": "https://maas.apps.example.com/v1"
+          },
+          "models": {
+            "approved-model-id": {
+              "capabilities": { "tools": true },
+              "limit": { "context": 16384, "output": 4096 }
+            }
+          }
+        }
+      }
+    }
